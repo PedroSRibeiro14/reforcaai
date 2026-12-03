@@ -5,12 +5,12 @@ Projeto Web Standard · ENIAC · 2026 · ODS 4 (Educação de Qualidade).
 
 ## Equipe
 
-| Integrante | RA | Curso | Função |
-|---|---|---|---|
-| André Souza Ferreira | 213302026 | Análise e Desenvolvimento de Sistemas | Front-end (interface e JavaScript) |
-| Davi Stopa Galindo | 220242026 | Ciências da Computação | Banco de dados |
-| Fabrício Félix de Souza | 225452026 | Engenharia de Software | Back-end e integração |
-| João Pedro de Souza Ribeiro | 213312026 | Análise e Desenvolvimento de Sistemas | UX/UI e testes |
+| Integrante |  Curso | Função |
+|---|---|---|
+| André Souza Ferreira | Análise e Desenvolvimento de Sistemas | Front-end (interface e JavaScript) |
+| Davi Stopa Galindo | Ciências da Computação | Banco de dados |
+| Fabrício Félix de Souza | Engenharia de Software | Back-end e integração |
+| João Pedro de Souza Ribeiro | Análise e Desenvolvimento de Sistemas | UX/UI e testes |
 
 ## Tecnologias
 
