@@ -5,7 +5,7 @@ Projeto Web Standard · ENIAC · 2026 · ODS 4 (Educação de Qualidade).
 
 ## Equipe
 
-| Integrante |  Curso | Função |
+| Integrante | Curso | Função |
 |---|---|---|
 | André Souza Ferreira | Análise e Desenvolvimento de Sistemas | Front-end (interface e JavaScript) |
 | Davi Stopa Galindo | Ciências da Computação | Banco de dados |
@@ -20,17 +20,7 @@ Projeto Web Standard · ENIAC · 2026 · ODS 4 (Educação de Qualidade).
 
 ## Como rodar
 
-Precisa do **Node.js 22.13 ou mais novo** (recomendado: versão LTS em nodejs.org).
-
-```bash
-npm install
-npm start
-```
-
-Abra **http://localhost:3000** no navegador.
-O banco (`database/reforcaai.db`) é criado sozinho na primeira vez, já com 5 cadastros de exemplo.
-
-Para limpar o banco e voltar só com os exemplos: `npm run reset`
+Acesse o link https://reforcaai-public.vercel.app/cadastro.html
 
 ## Estrutura do projeto
 
