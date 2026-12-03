@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listagem — ReforçaAí</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt=""><span>Reforça<b>Aí</b></span></a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="cadastro.html">Cadastro</a>
+        <a href="lista.html" class="ativo">Listagem</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="pagina-topo lista-topo">
+      <div>
+        <span class="selo entra"><span class="selo__ponto">Ao vivo</span>Dados direto do banco</span>
+        <h1 class="entra" style="--atraso:.1s">Cadastros realizados</h1>
+        <p class="entra" style="--atraso:.2s">Consulte os alunos e voluntários que já se cadastraram no ReforçaAí.</p>
+      </div>
+      <a href="cadastro.html" class="btn btn--primario entra" style="--atraso:.3s">
+        <svg class="i"><use href="img/icones.svg#user-plus"/></svg> Novo cadastro
+      </a>
+    </section>
+
+    <!-- Resumo em números -->
+    <div class="resumo">
+      <div class="cartao resumo__item entra" style="--atraso:.2s"><span class="icone ic-total"><svg class="i"><use href="img/icones.svg#pessoas"/></svg></span><div><strong id="n-total">0</strong><span>cadastros no total</span></div></div>
+      <div class="cartao resumo__item entra" style="--atraso:.28s"><span class="icone ic-aluno"><svg class="i"><use href="img/icones.svg#capelo"/></svg></span><div><strong id="n-alunos">0</strong><span>alunos</span></div></div>
+      <div class="cartao resumo__item entra" style="--atraso:.36s"><span class="icone ic-vol"><svg class="i"><use href="img/icones.svg#coracao"/></svg></span><div><strong id="n-voluntarios">0</strong><span>voluntários</span></div></div>
+    </div>
+
+    <!-- Filtros -->
+    <form class="cartao filtros entra" id="filtros" style="--atraso:.4s">
+      <label class="busca">
+        <span class="sr-only">Buscar por nome</span>
+        <svg class="i"><use href="img/icones.svg#busca"/></svg>
+        <input class="entrada" type="search" id="f-nome" placeholder="Buscar por nome...">
+      </label>
+      <label><span class="sr-only">Tipo</span>
+        <select class="entrada" id="f-tipo">
+          <option value="">Tipo: Todos</option>
+          <option value="aluno">Alunos</option>
+          <option value="voluntario">Voluntários</option>
+        </select>
+      </label>
+      <label><span class="sr-only">Matéria</span>
+        <select class="entrada" id="f-materia">
+          <option value="">Matéria: Todas</option>
+        </select>
+      </label>
+      <button class="btn btn--primario" type="submit"><svg class="i"><use href="img/icones.svg#filtro"/></svg> Filtrar</button>
+    </form>
+
+    <!-- Tabela -->
+    <div class="cartao tabela-cartao entra" style="--atraso:.5s">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Nome</th><th>Tipo</th><th>Série / Formação</th><th>Matérias</th><th>Cidade</th><th>Disponibilidade</th><th>Contato</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela">
+          <tr class="esqueleto"><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td></tr>
+          <tr class="esqueleto"><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td></tr>
+          <tr class="esqueleto"><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td></tr>
+        </tbody>
+      </table>
+
+      <div class="vazio" id="vazio">
+        <div class="icone"><svg class="i"><use href="img/icones.svg#busca"/></svg></div>
+        <h3>Nenhum cadastro encontrado.</h3>
+        <p>Tente outro nome ou limpe os filtros.</p>
+      </div>
+
+      <div class="rodape-tabela">
+        <span id="contador">Carregando...</span>
+        <button class="btn btn--contorno btn--pequeno" type="button" id="limpar-filtros">Limpar filtros</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Janela "Ver contato" -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+    <div class="cartao modal__caixa">
+      <button class="modal__fechar" id="modal-fechar" aria-label="Fechar"><svg class="i"><use href="img/icones.svg#fechar"/></svg></button>
+      <div class="avatar avatar--a" id="modal-avatar"></div>
+      <h3 id="modal-nome"></h3>
+      <span class="tag" id="modal-tag"></span>
+      <div class="contatos">
+        <a class="contato" id="modal-email" href="#">
+          <span class="icone"><svg class="i"><use href="img/icones.svg#email"/></svg></span>
+          <div><small>E-mail</small><span class="contato__valor"></span></div>
+        </a>
+        <div class="contato contato--whats" id="modal-whats">
+          <span class="icone"><svg class="i"><use href="img/icones.svg#whats"/></svg></span>
+          <div><small>WhatsApp (parcial, por segurança)</small><span class="contato__valor"></span></div>
+        </div>
+      </div>
+      <p class="modal__aviso"><svg class="i" style="width:15px;height:15px"><use href="img/icones.svg#escudo"/></svg>Número protegido pela LGPD. Use o e-mail para combinar o reforço.</p>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grid">
+        <div class="rodape__marca">
+          <a href="index.html" class="logo"><img src="img/logo.svg" alt=""><span>Reforça<b>Aí</b></span></a>
+          <p>Conectando alunos da rede pública a voluntários de reforço escolar gratuito.</p>
+          <div class="redes">
+            <a href="#" aria-label="Instagram do ReforçaAí"><svg class="i"><use href="img/icones.svg#instagram"/></svg></a>
+            <a href="#" aria-label="TikTok do ReforçaAí"><svg class="i"><use href="img/icones.svg#tiktok"/></svg></a>
+            <a href="#" aria-label="LinkedIn do ReforçaAí"><svg class="i"><use href="img/icones.svg#linkedin"/></svg></a>
+            <a href="#" aria-label="YouTube do ReforçaAí"><svg class="i"><use href="img/icones.svg#youtube"/></svg></a>
+          </div>
+        </div>
+        <nav class="rodape__coluna" aria-label="Projeto">
+          <h4>Projeto</h4>
+          <a href="index.html#porque">Sobre</a>
+          <a href="index.html#como-funciona">Como funciona</a>
+          <a href="index.html#materias">Matérias</a>
+        </nav>
+        <nav class="rodape__coluna" aria-label="Ajuda">
+          <h4>Ajuda</h4>
+          <a href="ajuda.html">Perguntas frequentes</a>
+          <a href="ajuda.html#mapa">Mapa do site</a>
+        </nav>
+        <nav class="rodape__coluna" aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="privacidade.html">Política de privacidade</a>
+          <a href="termos.html">Termos de uso</a>
+          <a href="privacidade.html#cookies">Aviso de cookies</a>
+        </nav>
+        <div class="rodape__coluna">
+          <h4>Contato</h4>
+          <a href="mailto:reforcaai02@gmail.com" class="rodape__email"><svg class="i"><use href="img/icones.svg#email"/></svg>reforcaai02@gmail.com</a>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <span>© 2026 ReforçaAí. Todos os direitos reservados.</span>
+        <span>Feito com <span class="coracao">♥</span> pela educação pública</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/lista.js"></script>
+</body>
+</html>

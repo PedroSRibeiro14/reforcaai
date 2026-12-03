@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro — ReforçaAí</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt=""><span>Reforça<b>Aí</b></span></a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="cadastro.html" class="ativo">Cadastro</a>
+        <a href="lista.html">Listagem</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="pagina-topo">
+      <span class="selo entra"><span class="selo__ponto">Grátis</span>Leva menos de 1 minuto</span>
+      <h1 class="entra" style="--atraso:.1s">Faça parte do <span class="gradiente-texto">ReforçaAí</span></h1>
+      <p class="entra" style="--atraso:.2s">Preencha os dados abaixo para participar. Os campos com <b style="color:var(--erro)">*</b> são obrigatórios.</p>
+    </section>
+
+    <div class="cadastro-grid">
+      <!-- Lateral informativa -->
+      <aside class="cartao lateral entra" style="--atraso:.25s">
+        <h2>Como seus dados são usados</h2>
+        <p>Pedimos só o necessário para aproximar aluno e voluntário.</p>
+        <ul class="lateral__lista">
+          <li><span class="icone"><svg class="i"><use href="img/icones.svg#lista"/></svg></span><div><b>Aparece na listagem</b><small>Nome, tipo, série, matérias, cidade e período.</small></div></li>
+          <li><span class="icone"><svg class="i"><use href="img/icones.svg#escudo"/></svg></span><div><b>Contato protegido</b><small>Contato de alunos nunca é exibido. O de voluntários aparece com o número parcial.</small></div></li>
+          <li><span class="icone"><svg class="i"><use href="img/icones.svg#coracao"/></svg></span><div><b>Sempre gratuito</b><small>Nenhuma aula do ReforçaAí é cobrada.</small></div></li>
+        </ul>
+      </aside>
+
+      <!-- Formulário -->
+      <div class="cartao entra" style="--atraso:.3s">
+        <form id="form-cadastro" class="formulario" novalidate>
+
+          <div class="campo" data-campo="tipo">
+            <span class="legenda">Eu sou: <em>*</em></span>
+            <div class="alternador">
+              <input type="radio" name="tipo" id="tipo-aluno" value="aluno">
+              <label for="tipo-aluno">
+                <span class="icone"><svg class="i"><use href="img/icones.svg#capelo"/></svg></span>
+                <span><b>Aluno</b><small>Quero receber reforço</small></span>
+              </label>
+              <input type="radio" name="tipo" id="tipo-voluntario" value="voluntario">
+              <label for="tipo-voluntario">
+                <span class="icone"><svg class="i"><use href="img/icones.svg#coracao"/></svg></span>
+                <span><b>Voluntário</b><small>Quero ensinar</small></span>
+              </label>
+            </div>
+            <span class="msg-erro"></span>
+          </div>
+
+          <div class="campo" data-campo="nome">
+            <label for="nome">Nome completo <em>*</em></label>
+            <input class="entrada" type="text" id="nome" name="nome" placeholder="Digite seu nome" maxlength="100" autocomplete="name">
+            <span class="msg-erro"></span>
+          </div>
+
+          <div class="campo-grupo">
+            <div class="campo" data-campo="email">
+              <label for="email">E-mail <em>*</em></label>
+              <input class="entrada" type="email" id="email" name="email" placeholder="maria.silva@email.com" maxlength="120" autocomplete="email">
+              <span class="msg-erro"></span>
+            </div>
+            <div class="campo" data-campo="telefone">
+              <label for="telefone">Telefone (WhatsApp) <em>*</em></label>
+              <input class="entrada" type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="15" autocomplete="tel" inputmode="numeric">
+              <span class="msg-erro"></span>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <div class="campo" data-campo="cidade">
+              <label for="cidade">Cidade <em>*</em></label>
+              <input class="entrada" type="text" id="cidade" name="cidade" placeholder="Digite sua cidade" maxlength="60" autocomplete="address-level2">
+              <span class="msg-erro"></span>
+            </div>
+            <div class="campo" data-campo="escolaridade">
+              <label for="escolaridade" id="rotulo-escolaridade">Série / Formação <em>*</em></label>
+              <select class="entrada" id="escolaridade" name="escolaridade">
+                <option value="">Escolha primeiro: aluno ou voluntário</option>
+              </select>
+              <span class="msg-erro"></span>
+            </div>
+          </div>
+
+          <div class="campo" data-campo="materias">
+            <span class="legenda" id="rotulo-materias">Matérias <em>*</em> <small style="font-weight:500;color:var(--texto)">(marque uma ou mais)</small></span>
+            <div class="chips chips--carregando" id="lista-materias">
+              <label></label><label></label><label></label><label></label>
+            </div>
+            <span class="msg-erro"></span>
+          </div>
+
+          <div class="campo" data-campo="disponibilidade">
+            <label for="disponibilidade">Disponibilidade <em>*</em></label>
+            <select class="entrada" id="disponibilidade" name="disponibilidade">
+              <option value="">Selecione o período</option>
+              <option value="manha">Manhã</option>
+              <option value="tarde">Tarde</option>
+              <option value="noite">Noite</option>
+            </select>
+            <span class="msg-erro"></span>
+          </div>
+
+          <div class="campo" data-campo="autorizacao">
+            <label class="autoriza">
+              <input type="checkbox" id="autorizacao" name="autorizacao">
+              <span><b>Autorizo o uso dos meus dados pelo projeto. <em style="color:var(--erro);font-style:normal">*</em></b>
+                <small>Menor de 18 anos: quem autoriza é o responsável.</small></span>
+            </label>
+            <span class="msg-erro"></span>
+          </div>
+
+          <div class="acoes-form">
+            <button type="submit" class="btn btn--primario" id="btn-enviar">
+              Enviar cadastro <svg class="i i--seta"><use href="img/icones.svg#seta"/></svg>
+            </button>
+            <button type="reset" class="btn btn--contorno">Limpar</button>
+          </div>
+        </form>
+
+        <!-- Mostrado depois que o cadastro é salvo -->
+        <div class="sucesso" id="sucesso" aria-live="polite">
+          <div class="sucesso__icone"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h2>Cadastro realizado com sucesso!</h2>
+          <p id="sucesso-texto">Seus dados foram salvos no banco do ReforçaAí.</p>
+          <div class="hero__acoes">
+            <a href="lista.html" class="btn btn--primario">Ver na listagem <svg class="i i--seta"><use href="img/icones.svg#seta"/></svg></a>
+            <a href="cadastro.html" class="btn btn--contorno">Novo cadastro</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grid">
+        <div class="rodape__marca">
+          <a href="index.html" class="logo"><img src="img/logo.svg" alt=""><span>Reforça<b>Aí</b></span></a>
+          <p>Conectando alunos da rede pública a voluntários de reforço escolar gratuito.</p>
+          <div class="redes">
+            <a href="#" aria-label="Instagram do ReforçaAí"><svg class="i"><use href="img/icones.svg#instagram"/></svg></a>
+            <a href="#" aria-label="TikTok do ReforçaAí"><svg class="i"><use href="img/icones.svg#tiktok"/></svg></a>
+            <a href="#" aria-label="LinkedIn do ReforçaAí"><svg class="i"><use href="img/icones.svg#linkedin"/></svg></a>
+            <a href="#" aria-label="YouTube do ReforçaAí"><svg class="i"><use href="img/icones.svg#youtube"/></svg></a>
+          </div>
+        </div>
+        <nav class="rodape__coluna" aria-label="Projeto">
+          <h4>Projeto</h4>
+          <a href="index.html#porque">Sobre</a>
+          <a href="index.html#como-funciona">Como funciona</a>
+          <a href="index.html#materias">Matérias</a>
+        </nav>
+        <nav class="rodape__coluna" aria-label="Ajuda">
+          <h4>Ajuda</h4>
+          <a href="ajuda.html">Perguntas frequentes</a>
+          <a href="ajuda.html#mapa">Mapa do site</a>
+        </nav>
+        <nav class="rodape__coluna" aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="privacidade.html">Política de privacidade</a>
+          <a href="termos.html">Termos de uso</a>
+          <a href="privacidade.html#cookies">Aviso de cookies</a>
+        </nav>
+        <div class="rodape__coluna">
+          <h4>Contato</h4>
+          <a href="mailto:reforcaai02@gmail.com" class="rodape__email"><svg class="i"><use href="img/icones.svg#email"/></svg>reforcaai02@gmail.com</a>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <span>© 2026 ReforçaAí. Todos os direitos reservados.</span>
+        <span>Feito com <span class="coracao">♥</span> pela educação pública</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cadastro.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "reforcaai",
+  "version": "1.0.0",
+  "description": "ReforçaAí — conectando alunos da rede pública a voluntários de reforço escolar gratuito",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning server.js",
+    "reset": "node --no-warnings=ExperimentalWarning database/reset.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

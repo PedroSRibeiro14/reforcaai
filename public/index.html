@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReforçaAí — Reforço escolar gratuito</title>
+  <meta name="description" content="ReforçaAí conecta alunos da rede pública a voluntários de reforço escolar gratuito.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO (igual nas três páginas) ========== -->
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt=""><span>Reforça<b>Aí</b></span></a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="menu">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="cadastro.html">Cadastro</a>
+        <a href="lista.html">Listagem</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__texto">
+          <span class="selo entra"><span class="selo__ponto">ODS 4</span>Projeto social · 100% gratuito</span>
+          <h1 class="entra" style="--atraso:.1s">Reforço escolar <span class="gradiente-texto">gratuito</span> para quem mais precisa.</h1>
+          <p class="entra" style="--atraso:.2s">O ReforçaAí aproxima alunos da rede pública de voluntários que querem ensinar. Você se cadastra, escolhe as matérias e encontra quem combina com você.</p>
+          <div class="hero__acoes entra" style="--atraso:.3s">
+            <a href="cadastro.html?tipo=aluno" class="btn btn--primario">
+              Quero reforço <svg class="i i--seta"><use href="img/icones.svg#seta"/></svg>
+            </a>
+            <a href="cadastro.html?tipo=voluntario" class="btn btn--contorno">
+              <svg class="i"><use href="img/icones.svg#coracao"/></svg> Quero ser voluntário
+            </a>
+          </div>
+          <div class="numeros entra" style="--atraso:.4s">
+            <div><strong data-estatistica="alunos">0</strong><span>alunos cadastrados</span></div>
+            <div><strong data-estatistica="voluntarios">0</strong><span>voluntários</span></div>
+            <div><strong data-estatistica="materias">0</strong><span>matérias</span></div>
+          </div>
+        </div>
+
+        <!-- Composição ilustrada (feita em HTML/CSS/SVG: nítida em qualquer resolução) -->
+        <div class="hero__visual entra" style="--atraso:.25s" aria-hidden="true">
+          <div class="blob blob--1"></div>
+          <div class="blob blob--2"></div>
+          <div class="blob blob--3"></div>
+
+          <div class="aula">
+            <div class="aula__topo">
+              <span>Aula de Matemática</span>
+              <span class="ao-vivo">ao vivo</span>
+            </div>
+            <div class="quadro">
+              <svg viewBox="0 0 360 200">
+                <defs>
+                  <pattern id="grade" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M20 0H0V20" fill="none" stroke="#334155" stroke-width=".6"/>
+                  </pattern>
+                  <linearGradient id="giz" x1="0" x2="1">
+                    <stop offset="0" stop-color="#a5b4fc"/><stop offset="1" stop-color="#f0abfc"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="200" fill="url(#grade)"/>
+                <path d="M20 120H340M190 20V190" stroke="#64748b" stroke-width="1.2"/>
+                <path class="curva" d="M60 40 Q190 260 320 40" fill="none" stroke="url(#giz)" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="122" cy="120" r="5" fill="#fbbf24"/>
+                <circle cx="258" cy="120" r="5" fill="#fbbf24"/>
+                <text class="escrita" x="22" y="34" font-size="22">f(x) = x² − 4x + 3</text>
+                <text class="escrita" x="226" y="178" font-size="19" fill="#fcd34d">raízes: 1 e 3 ✓</text>
+              </svg>
+            </div>
+            <div class="aula__dupla">
+              <div class="avatares"><span class="avatar avatar--a">AL</span><span class="avatar avatar--b">CP</span></div>
+              <div><b>Ana + Carlos</b><small>8º ano · Voluntário universitário</small></div>
+            </div>
+            <div class="progresso"><span></span></div>
+          </div>
+
+          <div class="chip-flutuante chip--1">
+            <span class="icone"><svg class="i"><use href="img/icones.svg#check"/></svg></span>
+            <div>Novo voluntário<small>Física · Osasco</small></div>
+          </div>
+          <div class="chip-flutuante chip--2">
+            <span class="icone"><svg class="i"><use href="img/icones.svg#livro"/></svg></span>
+            <div>Pedido de reforço<small>9º ano · Ciências</small></div>
+          </div>
+          <div class="chip-flutuante chip--3">
+            <span class="icone"><svg class="i"><use href="img/icones.svg#brilho"/></svg></span>
+            <div>100% gratuito<small>sempre</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMO FUNCIONA ========== -->
+    <section class="secao" id="como-funciona">
+      <div class="container">
+        <div class="secao__cabeca revela">
+          <span class="rotulo">Como funciona</span>
+          <h2>Três passos e pronto</h2>
+          <p>Sem burocracia: o site junta quem precisa de ajuda com quem quer ajudar.</p>
+        </div>
+        <div class="passos">
+          <article class="cartao passo revela">
+            <div class="passo__icone"><svg class="i"><use href="img/icones.svg#user-plus"/></svg></div>
+            <h3>Faça seu cadastro</h3>
+            <p>Diga se você é aluno ou voluntário e preencha seus dados em menos de um minuto.</p>
+          </article>
+          <article class="cartao passo revela" style="--atraso:.12s">
+            <div class="passo__icone"><svg class="i"><use href="img/icones.svg#livro"/></svg></div>
+            <h3>Informe as matérias</h3>
+            <p>O aluno marca onde precisa de reforço. O voluntário marca o que pode ensinar.</p>
+          </article>
+          <article class="cartao passo revela" style="--atraso:.24s">
+            <div class="passo__icone"><svg class="i"><use href="img/icones.svg#busca"/></svg></div>
+            <h3>Consulte a lista</h3>
+            <p>Filtre por matéria e tipo, veja o contato e combinem o melhor horário para a aula.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== POR QUE O PROJETO EXISTE + IMPACTO ========== -->
+    <section class="secao" id="porque">
+      <div class="container porque">
+        <article class="cartao porque__texto revela">
+          <span class="rotulo" style="font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primaria)">Por que o projeto existe</span>
+          <h2>Aula particular não pode ser privilégio.</h2>
+          <p>Muitos alunos da rede pública acumulam dificuldades em matérias básicas e não têm como pagar um professor particular. Com o tempo, a defasagem vira reprovação e, em muitos casos, abandono escolar.</p>
+          <p>Ao mesmo tempo, existem universitários, professores e profissionais dispostos a doar algumas horas por semana, mas sem um lugar simples para encontrar quem precisa. O ReforçaAí é esse ponto de encontro.</p>
+          <ul class="porque__lista">
+            <li><svg class="i"><use href="img/icones.svg#check"/></svg>Gratuito para alunos e voluntários</li>
+            <li><svg class="i"><use href="img/icones.svg#check"/></svg>Busca por matéria, período e cidade</li>
+            <li><svg class="i"><use href="img/icones.svg#escudo"/></svg>Contato protegido, seguindo a LGPD</li>
+          </ul>
+        </article>
+
+        <div class="porque__lado">
+          <div class="ods revela" style="--atraso:.1s">
+            <div class="ods__num">4</div>
+            <h3>Educação de Qualidade</h3>
+            <p>O projeto contribui com o ODS 4 da ONU: educação inclusiva, equitativa e de qualidade para todos.</p>
+            <svg class="i"><use href="img/icones.svg#capelo"/></svg>
+          </div>
+          <div class="cartao impacto revela" style="--atraso:.2s">
+            <span style="font-weight:700;color:var(--tinta)">Impacto até agora</span>
+            <strong class="gradiente-texto"><span data-estatistica="total">0</span> pessoas</strong>
+            <p>já fazem parte do ReforçaAí, contadas direto do banco de dados.</p>
+            <div class="barras">
+              <div class="barra barra--aluno"><span>Alunos</span><div class="barra__trilho"><span data-barra="alunos"></span></div><b data-estatistica="alunos">0</b></div>
+              <div class="barra barra--vol"><span>Voluntários</span><div class="barra__trilho"><span data-barra="voluntarios"></span></div><b data-estatistica="voluntarios">0</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MATÉRIAS ========== -->
+    <section class="secao" id="materias">
+      <div class="container">
+        <div class="secao__cabeca revela">
+          <span class="rotulo">Matérias</span>
+          <h2>Reforço do fundamental ao médio</h2>
+          <p>As matérias que mais pesam no boletim, todas em um só lugar.</p>
+        </div>
+        <div class="materias-grid">
+          <div class="cartao materia revela" style="--cor:#6366f1"><span class="materia__sigla">π</span>Matemática</div>
+          <div class="cartao materia revela" style="--cor:#ec4899;--atraso:.05s"><span class="materia__sigla">Aa</span>Português</div>
+          <div class="cartao materia revela" style="--cor:#10b981;--atraso:.1s"><span class="materia__sigla">Ci</span>Ciências</div>
+          <div class="cartao materia revela" style="--cor:#f59e0b;--atraso:.15s"><span class="materia__sigla">Hi</span>História</div>
+          <div class="cartao materia revela" style="--cor:#0ea5e9"><span class="materia__sigla">Ge</span>Geografia</div>
+          <div class="cartao materia revela" style="--cor:#ef4444;--atraso:.05s"><span class="materia__sigla">En</span>Inglês</div>
+          <div class="cartao materia revela" style="--cor:#8b5cf6;--atraso:.1s"><span class="materia__sigla">Fí</span>Física</div>
+          <div class="cartao materia revela" style="--cor:#14b8a6;--atraso:.15s"><span class="materia__sigla">Qu</span>Química</div>
+        </div>
+
+        <!-- Chamada final -->
+        <div class="chamada revela">
+          <h2>Uma hora por semana pode mudar uma trajetória.</h2>
+          <p>Seja para aprender ou para ensinar, o primeiro passo é o cadastro.</p>
+          <div class="hero__acoes">
+            <a href="cadastro.html?tipo=aluno" class="btn btn--claro">Quero reforço <svg class="i i--seta"><use href="img/icones.svg#seta"/></svg></a>
+            <a href="cadastro.html?tipo=voluntario" class="btn btn--fantasma">Quero ser voluntário</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== RODAPÉ (igual nas três páginas) ========== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grid">
+        <div class="rodape__marca">
+          <a href="index.html" class="logo"><img src="img/logo.svg" alt=""><span>Reforça<b>Aí</b></span></a>
+          <p>Conectando alunos da rede pública a voluntários de reforço escolar gratuito.</p>
+          <div class="redes">
+            <a href="#" aria-label="Instagram do ReforçaAí"><svg class="i"><use href="img/icones.svg#instagram"/></svg></a>
+            <a href="#" aria-label="TikTok do ReforçaAí"><svg class="i"><use href="img/icones.svg#tiktok"/></svg></a>
+            <a href="#" aria-label="LinkedIn do ReforçaAí"><svg class="i"><use href="img/icones.svg#linkedin"/></svg></a>
+            <a href="#" aria-label="YouTube do ReforçaAí"><svg class="i"><use href="img/icones.svg#youtube"/></svg></a>
+          </div>
+        </div>
+        <nav class="rodape__coluna" aria-label="Projeto">
+          <h4>Projeto</h4>
+          <a href="index.html#porque">Sobre</a>
+          <a href="index.html#como-funciona">Como funciona</a>
+          <a href="index.html#materias">Matérias</a>
+        </nav>
+        <nav class="rodape__coluna" aria-label="Ajuda">
+          <h4>Ajuda</h4>
+          <a href="ajuda.html">Perguntas frequentes</a>
+          <a href="ajuda.html#mapa">Mapa do site</a>
+        </nav>
+        <nav class="rodape__coluna" aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="privacidade.html">Política de privacidade</a>
+          <a href="termos.html">Termos de uso</a>
+          <a href="privacidade.html#cookies">Aviso de cookies</a>
+        </nav>
+        <div class="rodape__coluna">
+          <h4>Contato</h4>
+          <a href="mailto:reforcaai02@gmail.com" class="rodape__email"><svg class="i"><use href="img/icones.svg#email"/></svg>reforcaai02@gmail.com</a>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <span>© 2026 ReforçaAí. Todos os direitos reservados.</span>
+        <span>Feito com <span class="coracao">♥</span> pela educação pública</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Busca os números no banco e anima na tela
+    fetch('/api/estatisticas')
+      .then((r) => r.json())
+      .then((dados) => {
+        document.querySelectorAll('[data-estatistica]').forEach((el) => {
+          animarNumero(el, dados[el.dataset.estatistica] || 0);
+        });
+        const maior = Math.max(dados.alunos, dados.voluntarios, 1);
+        setTimeout(() => {
+          document.querySelectorAll('[data-barra]').forEach((el) => {
+            el.style.width = (dados[el.dataset.barra] / maior) * 100 + '%';
+          });
+        }, 300);
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
